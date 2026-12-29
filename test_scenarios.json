@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Normal Driving",
+        "vehicle_speed": 20,
+        "obstacle_distance": 200,
+        "obstacle_speed": 0,
+        "sensor_valid": true,
+        "brake_system_ok": true
+    },
+    {
+        "name": "Emergency Braking",
+        "vehicle_speed": 20,
+        "obstacle_distance": 25,
+        "obstacle_speed": 0,
+        "sensor_valid": true,
+        "brake_system_ok": true
+    },
+    {
+        "name": "Collision Warning",
+        "vehicle_speed": 20,
+        "obstacle_distance": 70,
+        "obstacle_speed": 0,
+        "sensor_valid": true,
+        "brake_system_ok": true
+    },
+    {
+        "name": "Sensor Failure",
+        "vehicle_speed": 20,
+        "obstacle_distance": 25,
+        "obstacle_speed": 0,
+        "sensor_valid": false,
+        "brake_system_ok": true
+    },
+    {
+        "name": "Brake System Failure",
+        "vehicle_speed": 20,
+        "obstacle_distance": 25,
+        "obstacle_speed": 0,
+        "sensor_valid": true,
+        "brake_system_ok": false
+    }
+]

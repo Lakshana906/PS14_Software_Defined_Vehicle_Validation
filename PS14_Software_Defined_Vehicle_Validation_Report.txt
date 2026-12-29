@@ -1,0 +1,277 @@
+================================================================================
+                          TECHNICAL PROJECT REPORT
+================================================================================
+Project Title : PS14_Software_Defined_Vehicle_Validation –
+                Automated Verification, Fault Detection & Risk-Based
+                Testing for Virtual Automotive AEB ECUs
+Problem ID    : Problem Statement 14 (PS 14)
+Author        : Lakshana V
+Environment   : Python, Streamlit (v1.69.0), Pandas, Plotly (venv)
+================================================================================
+
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1.  Executive Summary
+2.  Project Overview
+3.  Problem Statement & Objectives
+4.  System Architecture
+5.  Technology Stack
+6.  Virtual AEB ECU Design & Logic
+7.  Automated Scenario Testing
+8.  Fault Injection & Detection
+9.  Regression Testing
+10. Risk-Based Test Prioritisation
+11. Interactive Streamlit Dashboard
+12. Results & Observations
+13. Limitations & Future Enhancements
+14. Conclusion
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+Modern automotive Advanced Driver Assistance Systems (ADAS), particularly
+Autonomous Emergency Braking (AEB), rely on complex embedded software running
+on Electronic Control Units (ECUs). Validating these safety-critical systems
+using physical vehicles alone is expensive, slow, and hazardous for edge-case
+or fault scenarios.
+
+PS14_Software_Defined_Vehicle_Validation is an end-to-end Software-in-the-Loop
+(SIL) validation and digital twin prototyping platform built to automate
+verification, fault injection, regression testing, and risk-based test
+prioritisation for a Virtual AEB ECU. Delivered through an interactive
+Streamlit web dashboard, the system enables engineers to execute automated
+test suites, analyze fault detection coverage, and run real-time AEB
+simulations.
+
+Key Validation Highlights:
+  - Automated Scenario Testing : 5 / 5 Tests Passed (100%)
+  - Fault Injection & Detection: 4 / 4 Faults Detected (100%)
+  - Regression Testing         : 5 / 5 Tests Passed (100%)
+  - Live Simulation            : Real-time interactive Virtual AEB ECU control
+
+================================================================================
+2. PROJECT OVERVIEW
+================================================================================
+PS14_Software_Defined_Vehicle_Validation provides a structured, repeatable
+validation pipeline for automotive braking control logic without requiring
+physical test tracks or hardware benches. The platform integrates five core
+engineering workflows:
+
+  1. Virtual AEB ECU Simulation: Models braking state decisions based on
+     vehicle speed and obstacle distance.
+  2. Automated Scenario Testing: Runs predefined driving profiles against
+     expected safety outcomes.
+  3. Fault Injection & Diagnostics: Deliberately introduces sensor and signal
+     anomalies to verify diagnostic fault-detection accuracy.
+  4. Automated Regression Testing: Ensures iterative software updates do not
+     introduce behavioral regressions.
+  5. Risk-Based Test Prioritisation: Ranks test cases by severity and failure
+     likelihood to optimize validation effort under tight schedules.
+
+================================================================================
+3. PROBLEM STATEMENT & OBJECTIVES
+================================================================================
+3.1 Problem Statement
+  - Safety-critical ADAS features like AEB require rigorous verification; even
+    minor logic defects or undetected sensor faults can lead to collisions.
+  - Physical vehicle testing cannot safely or economically cover all extreme
+    edge cases and deliberate hardware/signal fault conditions.
+  - Manual testing does not scale with frequent software iterations, creating
+    blind spots for regressions.
+  - Testing teams need data-driven prioritisation to focus limited validation
+    resources on the highest-risk scenarios first.
+
+3.2 Key Objectives
+  - Develop a deterministic Virtual AEB ECU simulator driven by vehicle speed
+    and obstacle distance inputs.
+  - Automate scenario testing across normal, warning, and emergency braking
+    states.
+  - Implement controlled fault injection and verify 100% fault detection.
+  - Establish an automated regression suite to safeguard baseline behavior.
+  - Build a risk-based prioritisation engine to rank scenarios by criticality.
+  - Deliver an intuitive, real-time Streamlit dashboard for monitoring and
+    interactive simulation.
+
+================================================================================
+4. SYSTEM ARCHITECTURE
+================================================================================
+PS14_Software_Defined_Vehicle_Validation follows a modular four-layer
+architecture:
+
+  +------------------------------------------------------------------------+
+  |  LAYER 1: SCENARIO & INPUT LAYER                                       |
+  |  Predefined Driving Profiles | Fault Configs | Live User Slider Inputs |
+  +-----------------------------------+------------------------------------+
+                                      |
+                                      v
+  +------------------------------------------------------------------------+
+  |  LAYER 2: VIRTUAL AEB ECU CORE                                         |
+  |  Time-to-Collision (TTC) Logic | Braking State Machine | Fault Monitor |
+  +-----------------------------------+------------------------------------+
+                                      |
+                                      v
+  +------------------------------------------------------------------------+
+  |  LAYER 3: VALIDATION & ANALYTICS ENGINE                                |
+  |  Automated Test Runner | Fault Detector | Regression | Risk Scoring    |
+  +-----------------------------------+------------------------------------+
+                                      |
+                                      v
+  +------------------------------------------------------------------------+
+  |  LAYER 4: INTERACTIVE STREAMLIT DASHBOARD (http://localhost:8501)      |
+  |  Test Results | Fault Analysis | Regression | Risk Queue | Live AEB    |
+  +------------------------------------------------------------------------+
+
+Data Flow:
+  Test scenarios and live user inputs feed the Virtual AEB ECU. Outputs are
+  evaluated against expected safety thresholds, aggregated using Pandas
+  DataFrames, and visualized dynamically using Plotly charts inside Streamlit.
+
+================================================================================
+5. TECHNOLOGY STACK
+================================================================================
+  Component            | Technology / Tool      | Purpose
+  ---------------------+------------------------+-------------------------------
+  Core Engine          | Python 3.x             | ECU logic, test & risk engines
+  Web Dashboard        | Streamlit (v1.69.0)    | Interactive UI (localhost:8501)
+  Data Processing      | Pandas                 | Test tables, logs, risk scores
+  Data Visualization   | Plotly                 | Interactive analytics charts
+  Environment Mgmt     | Python venv            | Isolated local dependencies
+  Development Setup    | VS Code / PowerShell   | Local execution (app.py)
+
+================================================================================
+6. VIRTUAL AEB ECU DESIGN & LOGIC
+================================================================================
+The Virtual AEB ECU acts as a software-in-the-loop digital twin of an
+automotive braking controller.
+
+  Inputs:
+    - Vehicle Speed (km/h)
+    - Obstacle Distance (meters)
+
+  Core Processing:
+    - Evaluates Time-to-Collision (TTC) and safe stopping distance thresholds.
+    - Monitors incoming signals for anomalies or out-of-range faults.
+
+  Decision States:
+    1. Normal Driving            : Safe distance maintained; no intervention.
+    2. Forward Collision Warning : Approaching threshold; driver alerted.
+    3. Partial Braking           : Elevated risk; controlled deceleration.
+    4. Full Emergency Braking    : Imminent collision; maximum braking applied.
+
+================================================================================
+7. AUTOMATED SCENARIO TESTING
+================================================================================
+The automated scenario test suite validates ECU decision-making across diverse
+driving profiles without manual intervention.
+
+  - Scenarios Covered: Normal Driving, High-Speed Approach, Sudden Obstacle
+    Appearance, Mid-Range Warning, and Close-Range Emergency Stop.
+  - Verification Method: Programmatic comparison of actual ECU state output
+    against ground-truth expected safety responses.
+  - Result: 5 / 5 Automated Tests Passed (100% pass rate).
+
+================================================================================
+8. FAULT INJECTION & DETECTION
+================================================================================
+To validate system resilience and ISO 26262-inspired fault awareness,
+PS14_Software_Defined_Vehicle_Validation injects controlled anomalies into the
+Virtual AEB ECU pipeline.
+
+  Fault Classes Tested:
+    - Sensor signal dropouts (missing obstacle distance readings)
+    - Corrupted / out-of-range distance values
+    - Vehicle speed sensor drift / invalid speed signals
+    - Actuator / braking response delays
+
+  Result: 4 / 4 Injected Faults Detected (100% detection accuracy, zero false
+  negatives).
+
+================================================================================
+9. REGRESSION TESTING
+================================================================================
+Whenever ECU thresholds, braking logic, or configuration parameters are
+modified, the regression test engine automatically re-executes the validated
+baseline suite.
+
+  - Purpose: Detect unintended behavioral drift or broken edge cases early.
+  - Outcome: 5 / 5 Regression Tests Passed (100%), confirming full stability
+    across software iterations.
+
+================================================================================
+10. RISK-BASED TEST PRIORITISATION
+================================================================================
+Rather than executing test cases in an arbitrary order,
+PS14_Software_Defined_Vehicle_Validation assigns each scenario a structured
+risk score based on collision severity, failure likelihood, and safety
+criticality.
+
+  Priority Tiers:
+    - Tier 1 (Critical) : High-speed obstacle collision & complete sensor loss
+    - Tier 2 (High)     : Mid-speed sudden braking & intermittent signal drift
+    - Tier 3 (Standard) : Normal driving conditions & nominal cruise checks
+
+This ensures high-severity defects are surfaced first during time-constrained
+validation cycles.
+
+================================================================================
+11. INTERACTIVE STREAMLIT DASHBOARD
+================================================================================
+Launched locally via `python -m streamlit run app.py` (http://localhost:8501),
+the dashboard consolidates all five operational views:
+
+  1. Automated Test Results         : Pass/fail summary and scenario breakdown.
+  2. Fault Detection Analysis       : Injected fault logs and detection rates.
+  3. Regression Testing             : Baseline vs. current build stability.
+  4. Risk-Based Test Prioritisation : Ranked test execution queue by risk.
+  5. Virtual AEB ECU Simulator      : Interactive controls to adjust vehicle
+                                      speed and obstacle distance, then click
+                                      "Run AEB Simulation" for live feedback.
+
+================================================================================
+12. RESULTS & OBSERVATIONS
+================================================================================
+Validation Metric            | Passed / Detected | Total | Success Rate
+-----------------------------+-------------------+-------+--------------
+Automated Scenario Tests     | 5                 | 5     | 100%
+Fault Injection & Detection  | 4                 | 4     | 100%
+Regression Tests             | 5                 | 5     | 100%
+
+Key Observations:
+  - The Virtual AEB ECU transitions deterministically and accurately across
+    normal, warning, and emergency braking states.
+  - All injected sensor and signal faults were flagged immediately by the
+    diagnostic monitor.
+  - The Streamlit dashboard provides responsive, real-time visualization and
+    intuitive interactive simulation for engineering review.
+
+================================================================================
+13. LIMITATIONS & FUTURE ENHANCEMENTS
+================================================================================
+13.1 Current Limitations
+  - Uses a simplified Virtual AEB ECU model rather than physical CAN-bus
+    hardware.
+  - Does not yet simulate variable environmental factors such as wet/icy road
+    friction, rain/fog sensor attenuation, or multi-vehicle traffic.
+  - Focused core test suite running in a local Streamlit environment.
+
+13.2 Future Enhancements
+  - Hardware-in-the-Loop (HIL) integration with real microcontrollers and
+    CAN/LIN automotive communication buses.
+  - Machine learning-based anomaly detection for subtle sensor degradation.
+  - Expanded physics modeling (tire friction, weather, pedestrian detection).
+  - Cloud CI/CD pipeline integration with automated PDF/HTML compliance reports.
+
+================================================================================
+14. CONCLUSION
+================================================================================
+PS14_Software_Defined_Vehicle_Validation successfully demonstrates an
+automated, risk-aware validation framework for safety-critical automotive AEB
+software. By combining a Virtual AEB ECU simulator with automated scenario
+testing (5/5 passed), fault injection and detection (4/4 detected), regression
+verification (5/5 passed), and risk-based prioritisation inside an interactive
+Streamlit dashboard, the project establishes a strong foundation for scalable
+ADAS digital twin verification.
+
+================================================================================
+                            END OF REPORT
+================================================================================
